@@ -138,6 +138,9 @@
     "typescript": "^5.5.4",
     "vitest": "^2.0.5"
   },
+  "overrides": {
+    "nodemailer": "8.0.5"
+  },
   "engines": {
     "node": ">=20.0.0"
   },
