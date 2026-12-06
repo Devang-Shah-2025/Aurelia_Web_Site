@@ -107,7 +107,7 @@
   "crons": [
     {
       "path": "/api/cron/gold-rates",
-      "schedule": "0 */6 * * *"
+      "schedule": "0 2 * * *"
     },
     {
       "path": "/api/cron/inventory-check",
