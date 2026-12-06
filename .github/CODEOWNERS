@@ -1,0 +1,106 @@
+# CODEOWNERS
+# These users/groups will be requested for review when changes are made to matching files
+
+# Global owners
+* @aurelia-core-team
+
+# Documentation
+/docs/ @aurelia-docs-team
+/README.md @aurelia-docs-team
+/DEPLOYMENT_GUIDE.md @aurelia-docs-team
+/QA_CHECKLIST.md @aurelia-qa-team
+/ASSET_SOURCES.md @aurelia-3d-team
+
+# Configuration
+/package.json @aurelia-core-team
+/tsconfig.json @aurelia-core-team
+/next.config.mjs @aurelia-core-team
+/tailwind.config.ts @aurelia-design-team
+/.eslintrc.json @aurelia-core-team
+/.prettierrc @aurelia-core-team
+/vercel.json @aurelia-devops-team
+/docker-compose*.yml @aurelia-devops-team
+/Dockerfile @aurelia-devops-team
+
+# Core Application
+/app/layout.tsx @aurelia-core-team
+/app/page.tsx @aurelia-design-team
+/app/globals.css @aurelia-design-team
+/app/providers.tsx @aurelia-core-team
+/middleware.ts @aurelia-core-team
+
+# Authentication
+/app/api/auth/** @aurelia-auth-team
+/lib/auth.ts @aurelia-auth-team
+/components/auth/** @aurelia-auth-team
+
+# API Routes
+/app/api/products/** @aurelia-api-team
+/app/api/cart/** @aurelia-commerce-team
+/app/api/checkout/** @aurelia-commerce-team
+/app/api/payments/** @aurelia-payments-team
+/app/api/orders/** @aurelia-commerce-team
+/app/api/users/** @aurelia-auth-team
+/app/api/admin/** @aurelia-admin-team
+
+# Database
+/prisma/schema.prisma @aurelia-db-team
+/prisma/seed.ts @aurelia-db-team
+/lib/prisma.ts @aurelia-db-team
+
+# UI Components
+/components/ui/** @aurelia-design-team
+/components/layout/** @aurelia-design-team
+/components/providers.tsx @aurelia-core-team
+
+# 3D & Visualization
+/components/three/** @aurelia-3d-team
+/components/home/** @aurelia-design-team
+/app/showroom/** @aurelia-3d-team
+/app/floor-plan/** @aurelia-3d-team
+/lib/three/** @aurelia-3d-team
+
+# Animations
+/animations/** @aurelia-animation-team
+/components/animations/** @aurelia-animation-team
+
+# State Management
+/store/** @aurelia-core-team
+/hooks/** @aurelia-core-team
+
+# Types & Utils
+/types/** @aurelia-core-team
+/lib/utils.ts @aurelia-core-team
+/config/** @aurelia-core-team
+
+# Testing
+/tests/** @aurelia-qa-team
+/*.test.ts @aurelia-qa-team
+/*.test.tsx @aurelia-qa-team
+/*.spec.ts @aurelia-qa-team
+/*.spec.tsx @aurelia-qa-team
+
+# Scripts & Automation
+/scripts/** @aurelia-devops-team
+/.github/workflows/** @aurelia-devops-team
+/.github/dependabot.yml @aurelia-devops-team
+
+# Assets & Public
+/public/models/** @aurelia-3d-team
+/public/textures/** @aurelia-3d-team
+/public/hdris/** @aurelia-3d-team
+/public/icons/** @aurelia-design-team
+/public/sw.js @aurelia-pwa-team
+
+# Deployment & CI/CD
+/.github/workflows/ci.yml @aurelia-devops-team
+/vercel.json @aurelia-devops-team
+/docker-compose*.yml @aurelia-devops-team
+/Dockerfile @aurelia-devops-team
+
+# Ignore
+/node_modules/ @aurelia-ignore
+/.next/ @aurelia-ignore
+/dist/ @aurelia-ignore
+/coverage/ @aurelia-ignore
+*.log @aurelia-ignore

@@ -1,0 +1,153 @@
+name: Feature Request
+description: Suggest a new feature or enhancement
+title: "[FEATURE]: "
+labels: ["enhancement", "needs-triage"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a new feature! Please fill out the form below to help us understand your request.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+      description: Brief, clear description of the feature
+      placeholder: "Add a 'Save for Later' button on product cards that lets users save items without adding to cart"
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What problem does this solve? Why is it needed?
+      placeholder: "Users want to bookmark products for later without committing to adding them to cart. Currently they have to use the wishlist which requires login."
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: How should this feature work? Describe the ideal implementation
+      placeholder: "Add a bookmark icon on product cards that saves to localStorage. Show saved items in a 'Saved' section on the homepage. Sync to wishlist when user logs in."
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternative Solutions
+      description: Other ways to solve this problem
+      placeholder: "Could also use a 'Save for Later' section in the cart itself, similar to Amazon"
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Feature Area
+      description: Which part of the application does this affect?
+      options:
+        - Product Catalog
+        - Cart & Checkout
+        - 3D Showroom
+        - Floor Plan
+        - Product Viewer/AR
+        - Animations/UI
+        - User Account/Profile
+        - Wishlist/Compare
+        - Search/Navigation
+        - Admin Dashboard
+        - Performance
+        - Accessibility
+        - PWA/Offline
+        - Internationalization
+        - Other
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: How important is this feature?
+      options:
+        - Critical (blocking revenue, major UX issue)
+        - High (significant UX improvement, competitive parity)
+        - Medium (nice to have, improves workflow)
+        - Low (polish, minor enhancement)
+      required: true
+
+  - type: dropdown
+    id: effort
+    attributes:
+      label: Estimated Effort
+      description: Rough estimate of development effort
+      options:
+        - XS (< 1 day)
+        - S (1-2 days)
+        - M (3-5 days)
+        - L (1-2 weeks)
+        - XL (> 2 weeks)
+        - Unknown
+      required: true
+
+  - type: textarea
+    id: ux
+    attributes:
+      label: UX/UI Considerations
+      description: Any design mockups, user flows, or accessibility requirements
+      placeholder: "Need design for bookmark icon states (default, hover, saved). Should work with keyboard navigation and screen readers."
+
+  - type: textarea
+    id: technical
+    attributes:
+      label: Technical Considerations
+      description: API changes, database schema, performance impact, dependencies
+      placeholder: "Need new localStorage key 'savedProducts'. Sync API endpoint for when user logs in. Minimal DB changes."
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Specific, testable criteria for when this feature is done
+      placeholder: |
+        - [ ] Bookmark icon appears on all product cards
+        - [ ] Clicking saves to localStorage
+        - [ ] Saved items persist across sessions
+        - [ ] "Saved Items" section shows on homepage
+        - [ ] Syncs to wishlist on login
+        - [ ] Keyboard accessible (Enter/Space to toggle)
+        - [ ] Screen reader announces state changes
+        - [ ] Works offline (PWA)
+        - [ ] No layout shift when saving
+      required: true
+
+  - type: textarea
+    id: mockups
+    attributes:
+      label: Design Mockups/References
+      description: Links to Figma, sketches, or reference implementations
+      placeholder: "Figma: https://figma.com/file/xxx/Feature-Save-for-Later"
+
+  - type: checkboxes
+    id: dependencies
+    attributes:
+      label: Dependencies
+      options:
+        - label: Requires database schema changes
+          required: false
+        - label: Requires API endpoint changes
+          required: false
+        - label: Requires new UI components
+          required: false
+        - label: Requires design review
+          required: false
+        - label: Blocks other features
+          required: false
+        - label: Depends on other features
+          required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Any other information, research, or context
+      placeholder: "Research shows 23% increase in conversion when 'Save for Later' is available (Baymard Institute)"

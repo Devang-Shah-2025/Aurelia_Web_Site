@@ -1,0 +1,182 @@
+version: '3.8'
+
+services:
+  # ============================================
+  # APPLICATION
+  # ============================================
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: aurelia-app
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://aurelia:aurelia_dev_password@postgres:5432/aurelia_jewels?schema=public
+      - REDIS_URL=redis://redis:6379
+      - MEILISEARCH_HOST=http://meilisearch:7700
+      - MEILISEARCH_API_KEY=aurelia_dev_master_key
+      - NEXTAUTH_URL=http://localhost:3000
+    env_file:
+      - .env.local
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      meilisearch:
+        condition: service_healthy
+    networks:
+      - aurelia-network
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          ignore:
+            - node_modules/
+            - .next/
+            - .git/
+        - action: rebuild
+          path: package.json
+        - action: rebuild
+          path: package-lock.json
+        - action: rebuild
+          path: prisma/schema.prisma
+
+  # ============================================
+  # POSTGRESQL DATABASE
+  # ============================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: aurelia-postgres
+    environment:
+      - POSTGRES_USER=aurelia
+      - POSTGRES_PASSWORD=aurelia_dev_password
+      - POSTGRES_DB=aurelia_jewels
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/init-db:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aurelia -d aurelia_jewels"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - aurelia-network
+
+  # ============================================
+  # REDIS (Caching, Sessions, Rate Limiting)
+  # ============================================
+  redis:
+    image: redis:7-alpine
+    container_name: aurelia-redis
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - aurelia-network
+
+  # ============================================
+  # MEILISEARCH (Full-text Search)
+  # ============================================
+  meilisearch:
+    image: getmeili/meilisearch:v1.9
+    container_name: aurelia-meilisearch
+    environment:
+      - MEILI_MASTER_KEY=aurelia_dev_master_key
+      - MEILI_NO_ANALYTICS=true
+    ports:
+      - "7700:7700"
+    volumes:
+      - meilisearch-data:/meili_data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7700/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - aurelia-network
+
+  # ============================================
+  # MAILHOG (Email Testing)
+  # ============================================
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: aurelia-mailhog
+    ports:
+      - "1025:1025"  # SMTP
+      - "8025:8025"  # Web UI
+    networks:
+      - aurelia-network
+
+  # ============================================
+  # MINIO (S3-compatible Storage for local dev)
+  # ============================================
+  minio:
+    image: minio/minio:latest
+    container_name: aurelia-minio
+    command: server /data --console-address ":9001"
+    environment:
+      - MINIO_ROOT_USER=aurelia
+      - MINIO_ROOT_PASSWORD=aurelia_dev_password
+    ports:
+      - "9000:9000"   # API
+      - "9001:9001"   # Console
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    networks:
+      - aurelia-network
+
+  # ============================================
+  # CREATE MINIO BUCKETS
+  # ============================================
+  minio-setup:
+    image: minio/mc:latest
+    container_name: aurelia-minio-setup
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      until (/usr/bin/mc config host add minio http://minio:9000 aurelia aurelia_dev_password) do echo 'Waiting for MinIO...' && sleep 2; done;
+      /usr/bin/mc mb --ignore-existing minio/aurelia-jewels-assets;
+      /usr/bin/mc anonymous set public minio/aurelia-jewels-assets/public;
+      /usr/bin/mc policy set public minio/aurelia-jewels-assets/public;
+      echo 'MinIO buckets created successfully';
+      "
+    networks:
+      - aurelia-network
+
+volumes:
+  postgres-data:
+    driver: local
+  redis-data:
+    driver: local
+  meilisearch-data:
+    driver: local
+  minio-data:
+    driver: local
+
+networks:
+  aurelia-network:
+    driver: bridge
